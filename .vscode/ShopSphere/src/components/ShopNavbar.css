@@ -1,0 +1,92 @@
+
+/* NAVBAR */
+.shop-navbar {
+  width: 100%;
+  min-height: 75px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 15px 35px;
+  gap: 20px;
+
+  background-color: #1e293b;
+  color: white;
+
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* LOGO */
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-icon {
+  font-size: 28px;
+}
+
+.navbar-logo h2 {
+  font-size: 24px;
+  margin: 0;
+  color: white;
+}
+
+/* NAVIGATION LINKS */
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.navbar-links a {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.navbar-links a:hover {
+  color: #38bdf8;
+}
+
+/* ADMIN PROFILE */
+.navbar-profile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  background-color: #334155;
+  padding: 10px 15px;
+  border-radius: 8px;
+
+  font-size: 15px;
+}
+
+/* TABLET RESPONSIVE */
+@media (max-width: 800px) {
+  .shop-navbar {
+    flex-wrap: wrap;
+    padding: 15px 20px;
+  }
+
+  .navbar-links {
+    gap: 15px;
+  }
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 600px) {
+  .shop-navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .navbar-links {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+}

@@ -1,22 +1,63 @@
-import React from 'react'
-import Navbar from './component/Navbar'
-import About from "./pages/About"
-import Service from './pages/Service'
-import Contact from './pages/Contact'
-import Home from './pages/Home'
-import Child from './component/Child'
-import Parent from './component/Parent'
-import Counter from './component/Counter'
-import Login from './Auth/Login'
-const App = () => {
-  //const message = "<script>alert('Hacked....!!')</script>"
-  //const message = "<img src=x onError = {alert('xss')} />"
-   //  <div dangerouslySetInnerHTML={{
-   // __html : message
-   //}}>
+
+import SystemBanner from "./SystemBanner";
+import ShopNavbar from "./components/ShopNavbar";
+import Sidebar from "./components/Sidebar";
+import TaskCard from "./components/TaskCard";
+
+function App() {
   return (
-  <Navbar/>
-  )
+    <div className="app-container">
+
+      {/* Navbar */}
+      <ShopNavbar />
+
+      {/* System Banner */}
+      <SystemBanner />
+
+      {/* Dashboard Layout */}
+      <div className="dashboard-layout">
+
+        {/* Sidebar */}
+        <Sidebar />
+
+        {/* Main Content */}
+        <main className="dashboard-content">
+
+          <h1>Welcome to ShopSphere</h1>
+
+          <p>
+            Smart Online Shopping & Order Management System
+          </p>
+
+          {/* Task Cards */}
+          <div className="dashboard-overview">
+
+            <TaskCard
+              title="Manage Products"
+              description="Add and update shopping products"
+              status="Active"
+              icon="🛍️"
+            />
+
+            <TaskCard
+              title="Manage Orders"
+              description="Track and process customer orders"
+              status="Pending"
+              icon="📦"
+            />
+
+            <TaskCard
+              title="Manage Customers"
+              description="View customer information"
+              status="Active"
+              icon="👥"
+            />
+
+          </div>
+        </main>
+      </div>
+    </div>
+  );
 }
 
-export default App
+export default App;

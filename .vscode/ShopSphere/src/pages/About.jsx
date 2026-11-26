@@ -1,8 +1,10 @@
 import React from 'react'
 
-const About = () => {
+const About = ({name}) => {
   return (
-    <div>About</div>
+    <div>
+      <h1>Name : {name}</h1>
+    </div>
   )
 }
 
