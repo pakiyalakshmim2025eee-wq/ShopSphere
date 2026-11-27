@@ -1,16 +1,37 @@
 import React, { useState } from 'react'
-
+import { z } from 'zod';
+import { useNavigate } from 'react-router-dom';
 const Login = () => {
+    const [user,setUser] = useState({
+        email : "",
+        password : ""
+    })
+    const navigate = useNavigate();
+
+    const userSchema = z.object({
+        
+        email : z.string().email("Invalid email . "),
+        password : z.string().min(8,"Enter alteast 8 characters")
+    })
+    const handleChange = (e) =>{
+        const {name,value} = e.target;
+        setUser({...user,[name]:value})
+    }
+
     const [ email,setEmail] = useState("");
     const [password,setPassword] = useState("");
     const [message,setMessage] = useState("");
     const handleSubmit = (e)=>{
         e.preventDefault();
-        if(email=="pakiya28@gmail.com"&&password=="123456"){
-            setMessage("Login successfull");
+        const data = userSchema.safeParse(user);
+        if(data.success){
+            alert("Login successful 💯✅.");
+            console.log(user);
+            navigate('/dashboard');
         }
         else{
-            setMessage("Login failed");
+            alert(data.error.issues[0].message);
+            console.log(data);
         }
         
     }
@@ -20,14 +41,16 @@ const Login = () => {
             <label>Email : </label>
             <input type = "email" placeholder = "Enter the email"
              name = 'email'
-             onChange={(e)=>setEmail(e.target.value)}
+             value = {user.email}
+             onChange={(e)=>handleChange(e)}
             />
             <br/><br/>
 
             <label>Password : </label>
             <input type = "password" placeholder = "Enter the password" 
             name = 'password'
-            onChange={(e)=>setPassword(e.target.value)}
+            value = {user.password}
+            onChange={(e)=>handleChange(e)}
             />
 
             <br/><br/>

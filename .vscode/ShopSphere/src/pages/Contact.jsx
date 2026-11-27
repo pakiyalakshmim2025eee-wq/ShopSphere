@@ -5,7 +5,7 @@ const Contact = () => {
   const {name} = useContext(NameContext)
   return (
     <div>
-      Name : {data}
+      Name : {name};
     </div>
   )
 }
